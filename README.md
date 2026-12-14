@@ -107,7 +107,8 @@ On the roadmap:
 - A small assembler so programs can be written as text instead of raw bytes
 - A test suite covering every opcode and trap code
 - A readable, commented reference implementation next to the compact core
-- Examples: Fibonacci, string echo, a Brainfuck interpreter written in VM bytecode
+- More examples (hello, Fibonacci, and echo are in [examples/](examples/)):
+  a Brainfuck interpreter written in VM bytecode
 
 Issues and pull requests are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 

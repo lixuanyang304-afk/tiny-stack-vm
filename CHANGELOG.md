@@ -4,6 +4,9 @@
 
 - Documentation: full README with machine model, instruction set reference,
   trap codes, and a runnable example; CONTRIBUTING guide added.
+- Examples: hand-assembled hello, Fibonacci, and echo programs with exact
+  bytecode and expected output (`examples/`).
+- Issue templates for bug reports and feature requests.
 
 ## 2026-11-24
 
