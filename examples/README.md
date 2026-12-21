@@ -1,8 +1,10 @@
 # Examples
 
-Hand-assembled bytecode programs for tiny-stack-vm. Each example lists the
-assembly, the exact bytes, and the expected output. To run one, write the
-bytes to `program.bin` in a program directory as described in the main
+Bytecode programs for tiny-stack-vm. Each example lists the assembly, the
+exact bytes, and the expected output, and is also available as an `.asm`
+source file in this directory. Assemble one with
+`node tools/assembler.mjs examples/echo.asm program.bin`, or write the
+bytes to `program.bin` by hand, then run it as described in the main
 [README](../README.md#usage).
 
 ## hello — print a greeting
@@ -87,5 +89,5 @@ end:    drop
         halt
 ```
 
-Bytes: `52 04 01 ff 1f 32 04 00 51 30 f4 ff 03 00`
+Bytes: `52 04 01 ff 20 32 04 00 51 30 f4 ff 03 00`
 Output: exactly the contents of `input.bin`. Exit code 0.

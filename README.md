@@ -44,7 +44,7 @@ Operands are little-endian. `i8` is sign-extended; jump offsets are signed
 | 24–26  | `and or xor` | —    | Bitwise logic |
 | 27     | `not`    | —        | Bitwise complement |
 | 28–30  | `shl shr ushr` | —  | Shifts (count masked to 5 bits) |
-| 31–33  | `eq lt ult` | —     | Comparisons, push 1 or 0 |
+| 32–34  | `eq lt ult` | —     | Comparisons, push 1 or 0 |
 | 48     | `jmp`    | i16      | Unconditional relative jump |
 | 49     | `jz`     | i16      | Jump if popped value is zero |
 | 50     | `jnz`    | i16      | Jump if popped value is non-zero |
@@ -97,6 +97,23 @@ cat out/hello/stdout.bin   # 42
 cat out/hello/exit.txt     # 0
 ```
 
+### Assembler
+
+Programs can be written as assembly text and assembled with
+[`tools/assembler.mjs`](tools/assembler.mjs) (plain Node.js, no
+dependencies):
+
+```sh
+node tools/assembler.mjs examples/fibonacci.asm in/fibonacci/program.bin
+node tools/assembler.mjs examples/hello.asm   # no output path: prints hex
+```
+
+One instruction per line; `;` starts a comment. Jump and `call` operands
+are labels (`loop:`, `jnz loop`), numeric operands may be decimal, `0x`
+hex, or `0b` binary, and character literals such as `'H'` and `'\n'` are
+accepted. The `.byte` directive emits raw bytes. Assembling the sources in
+[examples/](examples/) reproduces the exact bytes documented there.
+
 ## Project status
 
 The interpreter core is complete and stable: the full instruction set above,
@@ -104,7 +121,6 @@ trap semantics, and resource limits are implemented in `main.ts`.
 
 On the roadmap:
 
-- A small assembler so programs can be written as text instead of raw bytes
 - A test suite covering every opcode and trap code
 - A readable, commented reference implementation next to the compact core
 - More examples (hello, Fibonacci, and echo are in [examples/](examples/)):
