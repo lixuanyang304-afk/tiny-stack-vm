@@ -55,7 +55,7 @@ Operands are little-endian. `i8` is sign-extended; jump offsets are signed
 | 80     | `print`  | —        | Pop value, print as decimal text |
 | 81     | `putc`   | —        | Pop value, print low byte |
 | 82     | `getc`   | —        | Push next input byte, or -1 at end of input |
-| 83     | `exit`   | —        | Stop with popped value as exit code |
+| 83     | `exit`   | —        | Stop with the low byte of the popped value as exit code |
 
 ### Trap codes
 
@@ -114,6 +114,51 @@ hex, or `0b` binary, and character literals such as `'H'` and `'\n'` are
 accepted. The `.byte` directive emits raw bytes. Assembling the sources in
 [examples/](examples/) reproduces the exact bytes documented there.
 
+## Tests
+
+Run the suite from the repository root with Node.js (tested on Node 24).
+No package installation or build step is needed.
+
+```sh
+node --test
+```
+
+[GitHub Actions](.github/workflows/tests.yml) runs the same command on
+Ubuntu with Node.js 24 on every push and when a pull request is opened,
+reopened, or updated with new commits.
+
+The final summary shows the number of passed and failed tests. A failed
+test names the program and makes the command exit with a nonzero status.
+An expected VM trap counts as a pass only if the trap code and all output
+bytes match.
+
+[The test runner](tests/vm.test.mjs) assembles each [test program](tests/programs.mjs)
+with the existing assembler, runs `main.ts` once on a temporary batch, and
+checks `exit.txt` and `stdout.bin` for each program. It removes the temporary
+files on exit. The suite covers all 37 instructions, trap codes 2–11, and
+the three [example programs](examples/). It checks the following behavior.
+
+- Signed and unsigned arithmetic, wraparound, shifts, comparisons, and division by zero
+- Data and return stack underflow, exact capacity, and overflow
+- Taken and untaken branches, out-of-range jumps and calls, and memory bounds
+- Binary I/O, end of input, and the exact instruction and output limits
+- Invalid opcodes and truncated operands encoded with `.byte`
+
+To add a case, call `check(name, source, stdout, code, input)` in
+[`tests/programs.mjs`](tests/programs.mjs). Output and input default to
+empty bytes and the exit code defaults to zero. This case checks that a
+trap preserves earlier output.
+
+```js
+check("divide by zero after printing", `
+  push8 7
+  print
+  push8 1
+  push8 0
+  div
+  halt`, "7", 4);
+```
+
 ## Project status
 
 The interpreter core is complete and stable: the full instruction set above,
@@ -121,7 +166,6 @@ trap semantics, and resource limits are implemented in `main.ts`.
 
 On the roadmap:
 
-- A test suite covering every opcode and trap code
 - A readable, commented reference implementation next to the compact core
 - More examples (hello, Fibonacci, and echo are in [examples/](examples/)):
   a Brainfuck interpreter written in VM bytecode
