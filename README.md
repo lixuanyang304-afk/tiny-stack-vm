@@ -1,5 +1,7 @@
 # tiny-stack-vm
 
+[![VM tests](https://github.com/lixuanyang304-afk/tiny-stack-vm/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/lixuanyang304-afk/tiny-stack-vm/actions/workflows/tests.yml)
+
 A tiny stack-based virtual machine in a single TypeScript file, with no
 dependencies. It executes compact bytecode programs with a fully specified
 instruction set, hard resource limits, and deterministic trap codes — small
