@@ -118,16 +118,18 @@ accepted. The `.byte` directive emits raw bytes. Assembling the sources in
 
 ## Tests
 
-Run the suite from the repository root with Node.js (tested on Node 24).
-No package installation or build step is needed.
+Use a current patch release of Node.js 22 or 24. Run the suite from the
+repository root without installing packages or building the project.
 
 ```sh
 node --test
 ```
 
-[GitHub Actions](.github/workflows/tests.yml) runs the same command on
-Ubuntu with Node.js 24 on every push and when a pull request is opened,
-reopened, or updated with new commits.
+[GitHub Actions](.github/workflows/tests.yml) runs the same command on every
+push and when a pull request is opened, reopened, or updated with new commits.
+The test matrix pairs Node.js 22 and 24 with Windows, Ubuntu, and macOS.
+All six jobs run independently, so a failure in one combination does not
+cancel the others.
 
 The final summary shows the number of passed and failed tests. A failed
 test names the program and makes the command exit with a nonzero status.
